@@ -5,8 +5,21 @@
 export const CLOUD_BASE: string =
   (import.meta.env.VITE_CLOUD_BASE as string | undefined) ?? "https://cloud.electronix.co.in";
 
+/** True inside the Android (Tauri) app, false in a normal browser. */
+export function isNativeApp(): boolean {
+  return "__TAURI_INTERNALS__" in window;
+}
+
+/** Opens an outside page (checkout, billing portal) in the phone's browser.
+ *  Inside the app a page like that would replace the app screen and send the
+ *  person back to the cloud web site afterwards. */
+export async function openExternal(url: string): Promise<void> {
+  const { openUrl } = await import("@tauri-apps/plugin-opener");
+  await openUrl(url);
+}
+
 export async function setupNativeFetch(): Promise<void> {
-  if (!("__TAURI_INTERNALS__" in window)) return;
+  if (!isNativeApp()) return;
   const { fetch: tauriFetch } = await import("@tauri-apps/plugin-http");
   const browserFetch = window.fetch.bind(window);
   window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {

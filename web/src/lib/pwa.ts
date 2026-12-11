@@ -6,6 +6,7 @@
 // shell would hide the very edits being made.
 
 import { useEffect, useState } from "react";
+import { isNativeApp } from "./nativeFetch";
 
 /** Chrome's install prompt event (not in the DOM typings). */
 interface InstallPromptEvent extends Event {
@@ -64,7 +65,9 @@ export function setupPwa(): void {
   });
   window.addEventListener("offline", notify);
 
-  if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
+  // Not in the Android app: its screens come from the app itself, and a cached
+  // shell there would only hide app updates.
+  if (!import.meta.env.PROD || isNativeApp() || !("serviceWorker" in navigator)) return;
   window.addEventListener("load", () => {
     navigator.serviceWorker
       .register("/sw.js")

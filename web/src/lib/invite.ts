@@ -6,6 +6,8 @@
 // person has signed in. Storage (not memory) because signing in by an email link
 // can come back in a new tab.
 
+import { CLOUD_BASE, isNativeApp } from "./nativeFetch";
+
 const KEY = "electronix.cloud.invite";
 
 /** Take an invitation code out of the address bar, if one is there, and keep it. */
@@ -41,5 +43,8 @@ export function clearPendingInvite(): void {
 }
 
 export function inviteLink(code: string): string {
-  return `${window.location.origin}/#invite=${code}`;
+  // In the Android app the page origin is the app itself, so the shared link
+  // points at the cloud web site instead.
+  const origin = isNativeApp() ? CLOUD_BASE : window.location.origin;
+  return `${origin}/#invite=${code}`;
 }

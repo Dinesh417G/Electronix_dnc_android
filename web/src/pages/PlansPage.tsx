@@ -24,6 +24,7 @@
 // sign-in, where the choice is kept in this browser (lib/planIntent.ts) and the
 // Plan tab opens with it after the shop is made.
 
+import { isNativeApp, openExternal } from "../lib/nativeFetch";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   getPlans,
@@ -288,7 +289,21 @@ export default function PlansPage({ shopId, role }: { shopId?: number; role?: Ro
     setBusy(what);
     setError(null);
     try {
-      window.location.assign(await fn());
+      const url = await fn();
+      if (isNativeApp()) {
+        // Pay in the phone's browser; the app reloads the plan when the person comes back.
+        await openExternal(url);
+        setBusy(null);
+        const back = () => {
+          if (document.visibilityState === "visible") {
+            document.removeEventListener("visibilitychange", back);
+            void load();
+          }
+        };
+        document.addEventListener("visibilitychange", back);
+      } else {
+        window.location.assign(url);
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
       setBusy(null);

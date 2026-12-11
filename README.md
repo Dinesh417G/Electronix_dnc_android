@@ -16,6 +16,16 @@ In a normal browser the file does nothing. To point at another server, build wit
 `VITE_CLOUD_BASE=https://your-server` and add that URL to
 `src-tauri/capabilities/default.json`.
 
+## What differs from the web site
+
+- No offline service worker in the app (the screens ship inside the app).
+- Invite links point at `https://cloud.electronix.co.in`, so they open for anyone.
+- Plan checkout and the billing portal open in the phone's browser (Tauri opener
+  plugin); the plan reloads when the person comes back to the app.
+- Android launcher icons are in `src-tauri/icons/android` (made with `npx tauri icon`).
+  After `tauri android init`, copy the `mipmap-*` folders into
+  `src-tauri/gen/android/app/src/main/res/` if the defaults are still there.
+
 ## Build a debug APK (Windows, PowerShell)
 
 1. Install Android Studio. In SDK Manager add: Android SDK Platform (API 34),
@@ -47,6 +57,8 @@ keystore, kept out of git (`*.jks`, `key.properties` are ignored).
 
 ## Status (first cut)
 
-- Done: project set up, app id/name, cloud server wiring, web build passes.
-- Not yet built as an APK (no Android SDK/NDK in the build machine used).
+- Done: project set up, app id/name, cloud server wiring, service worker off in the
+  app, invite/plan links, icons. Typecheck and web build pass.
+- Not yet built as an APK, and the Rust side has not been compiled: the build machine
+  used could not download the Android SDK/NDK.
 - To do: see the list in the pull request / project notes.
