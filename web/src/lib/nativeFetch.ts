@@ -30,3 +30,18 @@ export async function setupNativeFetch(): Promise<void> {
     return browserFetch(input, init);
   };
 }
+
+/** Android back button: go back a step inside the app when there is one. With
+ *  nothing to go back to, the handler steps aside so the next press closes the
+ *  app as usual. */
+export async function setupBackButton(): Promise<void> {
+  if (!isNativeApp()) return;
+  const { onBackButtonPress } = await import("@tauri-apps/api/app");
+  const listener = await onBackButtonPress(({ canGoBack }) => {
+    if (canGoBack) {
+      window.history.back();
+    } else {
+      void listener.unregister();
+    }
+  });
+}

@@ -26,6 +26,18 @@ In a normal browser the file does nothing. To point at another server, build wit
   After `tauri android init`, copy the `mipmap-*` folders into
   `src-tauri/gen/android/app/src/main/res/` if the defaults are still there.
 
+## Debug APK from GitHub Actions
+
+`.github/workflows/android-debug-apk.yml` installs the Android SDK/NDK, builds a
+debug APK on every push and uploads it as the artifact `electronix-dnc-debug-apk`
+(Actions tab, open the run, Artifacts). No secrets or signing keys are used.
+GitHub Actions must be enabled for this repo (Settings > Actions) for it to run.
+
+## Android back button
+
+Goes back a step inside the app when there is one; otherwise the next press
+closes the app.
+
 ## Build a debug APK (Windows, PowerShell)
 
 1. Install Android Studio. In SDK Manager add: Android SDK Platform (API 34),
