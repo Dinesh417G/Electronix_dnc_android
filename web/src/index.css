@@ -1,0 +1,87 @@
+/* theme.css (copied from desktop/ so both apps share one palette) defines the CSS
+   custom properties that tailwind.config.js maps to utility classes. */
+@import "./styles/theme.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* theme.css is shared with the desktop (Tauri) app, whose window is a fixed frame:
+   body { height: 100vh; overflow: hidden } and #root { display: flex }. In a browser
+   that pins the page (the mouse wheel and touch scrolling did nothing, so the lower
+   half of a long page was unreachable) and shrinks the app to a 768 px strip on the
+   left. The web app is an ordinary scrolling page; theme.css stays identical to the
+   desktop copy. */
+body {
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+}
+#root {
+  display: block;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* File pickers (RESPONSIVE-PLAN.md F6): the browser's bare "Choose File" control
+   becomes a dashed drop zone with a real button. Dropping a file on it works in
+   every desktop browser; on a phone the button opens the camera or files. */
+input[type="file"] {
+  width: 100%;
+  padding: 0.6rem;
+  border: 2px dashed var(--border);
+  border-radius: 0.75rem;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+input[type="file"]:hover {
+  border-color: var(--accent);
+}
+input[type="file"]::file-selector-button {
+  margin-right: 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+}
+
+/* Touch screens (RESPONSIVE-PLAN.md P2): iOS Safari zooms the whole page when a
+   field under 16 px gets focus, and a finger needs about 44 px to hit a control. */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  button,
+  select,
+  input:not([type="checkbox"]):not([type="radio"]) {
+    min-height: 44px;
+  }
+}
+
+/* Print / "Save as PDF" shows only the quotation. */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    border: none;
+  }
+}

@@ -1,0 +1,101 @@
+/*
+ * ╔══════════════════════════════════════════════════╗
+ * ║  styles/theme.css — ElectronIx Light Theme       ║
+ * ║  WHAT: CSS custom properties (variables) and     ║
+ * ║        global resets for the FANUC Transfer UI   ║
+ * ║  WHY:  All colours, backgrounds, and borders are  ║
+ * ║        defined here so changing one value updates ║
+ * ║        the entire UI consistently                 ║
+ * ║  HOW:  :root defines CSS variables; Tailwind      ║
+ * ║        theme.ts maps them to utility class names  ║
+ * ╚══════════════════════════════════════════════════╝
+ */
+
+/* ElectronIx light theme — FANUC Transfer Tool */
+:root {
+  /* ── Background layers ─────────────────────────── */
+  --bg-base:     #f1f5f9; /* Outermost background — light slate canvas */
+  --bg-sidebar:  #ffffff; /* Sidebar background — white */
+  --bg-card:     #ffffff; /* Card / panel background — white */
+  --bg-input:    #f8fafc; /* Input field background — near-white */
+
+  /* ── Accent colour — ElectronIx green ─────────── */
+  --accent:      #22c55e; /* Primary brand green — unchanged */
+  --accent-dim:  #16a34a; /* Hover/pressed state — darker green */
+
+  /* ── Text colours ──────────────────────────────── */
+  --text-primary: #0f172a; /* Main body text — near black */
+  --text-muted:  #64748b;  /* Secondary text — slate grey */
+
+  /* ── Border colour ─────────────────────────────── */
+  --border:      #e2e8f0; /* All card/input/table borders — light grey */
+
+  /* ── Semantic colours ──────────────────────────── */
+  --danger:      #ef4444; /* Error / failure / delete — red */
+  --warn:        #f59e0b; /* Warning — amber */
+
+  /* ── Diff viewer highlight colours ────────────── */
+  --diff-match:  rgba(34, 197, 94, 0.12);  /* Green: identical lines */
+  --diff-change: rgba(59, 130, 246, 0.15); /* Blue: changed lines */
+
+  /* Light color-scheme — tells browser to use light scrollbars and inputs */
+  color-scheme: light;
+}
+
+/* Dark theme override — available if needed in future */
+[data-theme="dark"] {
+  --bg-base:      #0f1117;
+  --bg-sidebar:   #1a1d27;
+  --bg-card:      #1e2130;
+  --bg-input:     #252837;
+  --text-primary: #e2e8f0;
+  --text-muted:   #64748b;
+  --border:       #2d3147;
+  color-scheme: dark;
+}
+
+/* ── Global reset ────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Body defaults ───────────────────────────────── */
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Root container ──────────────────────────────── */
+#root {
+  height: 100vh;
+  display: flex;
+}
+
+/* ── Custom scrollbar styling (webkit) ───────────── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ── Transition helper ───────────────────────────── */
+.transition-fast { transition: all 0.15s ease; }
+
+/* ── Input reset ─────────────────────────────────── */
+input, textarea, select {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  outline: none;
+}
+
+/* Focus state — green glow matching the accent colour */
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.15);
+}
